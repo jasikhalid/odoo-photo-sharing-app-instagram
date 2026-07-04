@@ -1,0 +1,3 @@
+id,name,model_id/id,group_id/id,perm_read,perm_write,perm_create,perm_unlink
+id_instagram,name_instagram,model_instagram,base.group_user,1,1,1,1
+id_instagram_comment,name_instagram_comment,model_instagram_comment,base.group_user,1,1,1,1

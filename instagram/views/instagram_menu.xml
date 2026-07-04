@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="instagram_action" model="ir.actions.client">
+            <field name="name">Instagram</field>
+            <field name="tag">ig_tag</field>
+        </record>
+        <menuitem name="Instagram" id="instagram" action="instagram_action"/>
+        <menuitem name="Instagram" id="instagram_dashboard" parent='instagram' action="instagram_action"/>
+    </data>
+</odoo>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <t t-name="instagram.Instagram">
+        <div>
+            <div>
+                <center>
+                    <h1 style="margin:20px;">INSTAGRAM</h1>
+                </center>
+            </div>
+            <div class="row" style="overflow:scroll;height:650px;">
+                <t t-foreach="this.state.value" t-as="doc" t-key="doc.id">
+                    <center>
+                        <div class="col-md-3 col-sm-3 col-xs-12"
+                             style="border-radius:20px;">
+                            <div style="box-shadow:2px 4px 4px 2px rgba(0,0,0.3,0.2);  display: flex; justify-content: center; ">
+                                <div class="stat-content">
+                                    <center>
+                                        <div style="width:100%; height:155px;">
+                                            <img t-attf-src="data:image/*;base64,{{doc.img}}" class="img img-fluid"
+                                                 style="padding: 0px; margin: 0px; width:auto; height:100%;"/>
+                                        </div>
+                                    </center>
+                                    <div class="stat-head"
+                                         style="font-size: 14px;">
+                                        <t t-esc="doc.caption"/>
+                                    </div>
+                                    <div style="display:flex;">
+                                        <div class="stat-head">
+                                            <button id="button_like" role="button" style="border-radius:10px" type="submit"
+                                                    t-on-click="() => this.onClickLike(doc.id)">
+                                                <i class="fa fa-thumbs-up" style="font-size:20px;"/>
+                                            </button>
+                                            <t t-esc="doc.likes"/>
+                                        </div>
+                                        <div class="stat-head">
+                                            <button id="button_dislike" role="button" style="border-radius:10px" type="submit"
+                                                    t-on-click="() => this.onClickDislike(doc.id)">
+                                                <i class="fa fa-thumbs-down" style="font-size:20px;"/>
+                                            </button>
+                                            <t t-esc="doc.dislikes"/>
+                                        </div>
+                                        <div class="stat-head">
+                                            <button id="button_comment" role="button" style="border-radius:10px"
+                                                    t-on-click="() => this.onClickComment(doc.id)">
+                                                <i class="fa fa-comment" style="font-size:20px;"/>
+                                            </button>
+<!--                                            <t t-esc="doc.comments"/>-->
+                                        </div>
+                                        <div t-attf-id="comments_session_{{doc.id}}" class="col-md-6" style="display:none; border: 2px solid powderblue;">
+                                            <form action="/instagram/comments" method="post">
+                                                <div style="display:flex;flex-direction:column;">
+
+                                                <t t-foreach="this.state.comments" t-as="comment" t-key="comment.id">
+                                                    <div style="border: 1px solid;display:flex;">
+                                                        <t t-if="comment.instagram_id['0'] == doc.id">
+                                                            <div>
+                                                            <t t-esc="comment.comment"/>
+                                                            </div>
+                                                            <div>
+                                                                <button class="btn btn-primary">o</button>
+                                                            </div>
+
+                                                        </t>
+                                                    </div>
+                                                </t>
+                                                </div><br/>
+                                                <input type="text" class="w-75 form-control" name="comments" placeholder="Comments"/>
+                                                <input type='hidden' name="ig_id" t-att-value="doc.id"/>
+                                                <button class="btn btn-primary o-default-button" type="submit">Comment</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </center>
+                </t>
+            </div>
+            <center>
+                <div id="post_popup" class="col-md-4 col-sm-6 tot_tasks oh-payslip"
+                     style="padding:6px 6px 6px 6px; display:none; border-radius:20px;">
+
+                    <div class="oh-card"
+                         style="box-shadow:2px 4px 8px 2px rgba(0,0,0.3,0.2); display: flex; justify-content: center; border-radius:20px;">
+                        <form action="/instagram/post" method="post" enctype="multipart/form-data">
+                            <div class="col d-flex justify-content-between">
+                                <label class="form-label label" for="img">Photo</label>
+                                <input type="file" name="img" class="form-control" data-show-upload="true"
+                                       data-show-caption="true" lass="file" data-show-preview="true" accept="image/*"/>
+                            </div>
+                            <div class="col d-flex justify-content-between align-items-center p-3">
+                                <label class="form-label label" for="caption">Caption</label>
+                                <input type="text" class="w-75 form-control" name="caption"/>
+                            </div>
+                            <button class="btn btn-primary o-default-button" type="submit">Ok</button>
+                        </form>
+                    </div>
+                </div>
+            </center>
+            <center>
+                <button id="button_plus" role="button" style="border-radius:10px"
+                        t-on-click="() => this.onClickPopup()">
+                    <i class="fa fa-plus" style="font-size:50px;"/>
+                </button>
+            </center>
+        </div>
+    </t>
+</templates>
