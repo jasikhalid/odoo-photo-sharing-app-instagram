@@ -6,6 +6,7 @@
                 <center>
                     <h1 style="margin:20px;">INSTAGRAM</h1>
                 </center>
+                <t t-log="this.state.likes"/>
             </div>
             <div class="row" style="overflow:scroll;height:650px;">
                 <t t-foreach="this.state.value" t-as="doc" t-key="doc.id">
@@ -26,17 +27,29 @@
                                     </div>
                                     <div style="display:flex;">
                                         <div class="stat-head">
-                                            <button id="button_like" role="button" style="border-radius:10px" type="submit"
+                                            <button id="button_like" role="button" style="border-radius:10px"
+                                                    type="submit"
                                                     t-on-click="() => this.onClickLike(doc.id)">
                                                 <i class="fa fa-thumbs-up" style="font-size:20px;"/>
                                             </button>
+                                            <!--                                            <t t-foreach="this.state.likes" t-as="like" t-key="like">-->
+                                            <!--                                                <t t-if="doc.id == like.id">-->
+                                            <!--                                                    <t t-esc="like.likes"/>-->
+                                            <!--                                                </t>-->
+                                            <!--                                            </t>-->
                                             <t t-esc="doc.likes"/>
                                         </div>
                                         <div class="stat-head">
-                                            <button id="button_dislike" role="button" style="border-radius:10px" type="submit"
+                                            <button id="button_dislikes" role="button" style="border-radius:10px"
+                                                    type="submit"
                                                     t-on-click="() => this.onClickDislike(doc.id)">
                                                 <i class="fa fa-thumbs-down" style="font-size:20px;"/>
                                             </button>
+                                            <!--                                            <t t-foreach="this.state.dislikes" t-as="dislike" t-key="dislike">-->
+                                            <!--                                                <t t-if="doc.id == dislike.id">-->
+                                            <!--                                                    <t t-esc="dislike.dislikes"/>-->
+                                            <!--                                                </t>-->
+                                            <!--                                            </t>-->
                                             <t t-esc="doc.dislikes"/>
                                         </div>
                                         <div class="stat-head">
@@ -44,29 +57,62 @@
                                                     t-on-click="() => this.onClickComment(doc.id)">
                                                 <i class="fa fa-comment" style="font-size:20px;"/>
                                             </button>
-<!--                                            <t t-esc="doc.comments"/>-->
                                         </div>
-                                        <div t-attf-id="comments_session_{{doc.id}}" class="col-md-6" style="display:none; border: 2px solid powderblue;">
+                                        <div t-attf-id="comments_session_{{doc.id}}" class="col-md-6"
+                                             style="display:none; border: 2px solid powderblue;">
                                             <form action="/instagram/comments" method="post">
                                                 <div style="display:flex;flex-direction:column;">
+                                                    <t t-log="this.state.comments"/>
+                                                    <t t-foreach="this.state.comments" t-as="comment"
+                                                       t-key="comment.id">
+                                                        <div style="border: 1px solid;display:flex;flex-direction:column;text-align:left;">
+                                                            <!--                                                        <t t-log="comment.id"/>-->
+                                                            <t t-if="comment.instagram_id['0'] == doc.id">
+                                                                <t t-if="comment.parent_id">
+                                                                    <div style="border:1px solid;background-color:red;">
+                                                                        <t t-foreach="this.state.comments" t-as="parent" t-key="parent.id">
+                                                                            <t t-if="comment.parent_id['0'] == parent.id">
+                                                                                <t t-esc="parent.comment"/>
+                                                                            </t>
+                                                                        </t>
 
-                                                <t t-foreach="this.state.comments" t-as="comment" t-key="comment.id">
-                                                    <div style="border: 1px solid;display:flex;">
-                                                        <t t-if="comment.instagram_id['0'] == doc.id">
-                                                            <div>
-                                                            <t t-esc="comment.comment"/>
-                                                            </div>
-                                                            <div>
-                                                                <button class="btn btn-primary">o</button>
-                                                            </div>
-
-                                                        </t>
-                                                    </div>
-                                                </t>
-                                                </div><br/>
-                                                <input type="text" class="w-75 form-control" name="comments" placeholder="Comments"/>
+                                                                    </div>
+                                                                    <div>
+                                                                        <t t-esc="comment.comment"/>
+                                                                    </div>
+                                                                </t>
+                                                                <t t-else="">
+                                                                    <div>
+                                                                        <t t-esc="comment.comment"/>
+                                                                    </div>
+                                                                    <div t-attf-id="comment_button_{{comment.id}}"
+                                                                         style="display:block;">
+                                                                        <input type="button"
+                                                                               t-on-click="() => this.onClickCommentComment(comment.id)">Comment</input>
+                                                                    </div>
+                                                                </t>
+                                                                <div t-attf-id="comment_box_{{comment.id}}"
+                                                                     style="display:none;">
+<!--                                                                    <input type='hidden' name="ig_id"-->
+<!--                                                                           t-att-value="doc.id"/>-->
+                                                                    <input type='hidden' name="parent_id"
+                                                                           t-attf-value="{{comment.id}}"/>
+                                                                    <input type="text" class="w-75 form-control"
+                                                                           name="caption_comment" placeholder="Comments"/>
+<!--                                                                    <button class="btn btn-primary o-default-button"-->
+<!--                                                                            type="submit">Comment-->
+<!--                                                                    </button>-->
+                                                                </div>
+                                                            </t>
+                                                        </div>
+                                                    </t>
+                                                </div>
+                                                <br/>
+                                                <input id="comment_input" type="text" class="w-75 form-control" name="comments"
+                                                       placeholder="Comments"/>
                                                 <input type='hidden' name="ig_id" t-att-value="doc.id"/>
-                                                <button class="btn btn-primary o-default-button" type="submit">Comment</button>
+                                                <button class="btn btn-primary o-default-button" type="submit">Comment
+                                                </button>
                                             </form>
                                         </div>
                                     </div>

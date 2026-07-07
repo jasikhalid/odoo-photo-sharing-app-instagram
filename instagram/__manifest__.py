@@ -4,7 +4,7 @@
     'version': '1.0',
     'description': "Instagram inspo photo sharing app",
     'application': True,
-    'depends': ['base', 'web'],
+    'depends': ['base', 'web','bus'],
     'installable': True,
     'data': [
         'security/ir.model.access.csv',

@@ -25,15 +25,40 @@ class Instagram(models.Model):
     def get_like_data(self,val):
         docs = self.env['instagram'].browse(val)
         docs.write({'likes': docs.likes + 1})
+        self.env['bus.bus']._sendone(
+            (self.env.cr.dbname, 'new', 'global'),
+            self.env.uid,
+            {
+                'type': 'alert',
+                'title': 'Alert',
+                'message': 'Hello from the backend!'
+            }
+        )
         return docs.likes
 
     @api.model
     def get_dislike_data(self,val):
         docs = self.env['instagram'].browse(val)
         docs.write({'dislikes': docs.dislikes + 1})
+        self.env['bus.bus']._sendone(
+            (self.env.cr.dbname, 'new', 'global'),
+            self.env.uid,
+            {
+                'type': 'alert',
+                'title': 'Alert',
+                'message': 'Hello from the backend!'
+            }
+        )
         return docs.dislikes
 
     # @api.model
-    # def get_comments_data(self,val):
-    #     docs = self.env['instagram'].browse(val)
-    #     docs.comments_ids = []
+    # def action_notify(self):
+        # self.env['bus.bus']._sendone(
+        #     (self.env.cr.dbname, 'new', 'global'),
+        #     self.env.uid,
+        #     {
+        #         'type': 'alert',
+        #         'title': 'Alert',
+        #         'message': 'Hello from the backend!'
+        #     }
+        # )
