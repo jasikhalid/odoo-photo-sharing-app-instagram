@@ -5,8 +5,13 @@
             <div>
                 <center>
                     <h1 style="margin:20px;">INSTAGRAM</h1>
+                    <div>
+      <t t-foreach="state.data" t-as="data" t-key="data_index">
+        <span t-out="data.name"/>
+      </t>
+    </div>
                 </center>
-                <t t-log="this.state.likes"/>
+<!--                <t t-log="this.state.likes"/>-->
             </div>
             <div class="row" style="overflow:scroll;height:650px;">
                 <t t-foreach="this.state.value" t-as="doc" t-key="doc.id">
@@ -32,12 +37,12 @@
                                                     t-on-click="() => this.onClickLike(doc.id)">
                                                 <i class="fa fa-thumbs-up" style="font-size:20px;"/>
                                             </button>
-                                            <!--                                            <t t-foreach="this.state.likes" t-as="like" t-key="like">-->
-                                            <!--                                                <t t-if="doc.id == like.id">-->
-                                            <!--                                                    <t t-esc="like.likes"/>-->
-                                            <!--                                                </t>-->
-                                            <!--                                            </t>-->
-                                            <t t-esc="doc.likes"/>
+<!--                                                                                        <t t-foreach="this.state.likes" t-as="like" t-key="like">-->
+<!--                                                                                            <t t-if="doc.id == like.id">-->
+                                                                                                <t t-esc="this.state.likes"/>
+<!--                                                                                            </t>-->
+<!--                                                                                        </t>-->
+<!--                                            <t t-esc="doc.likes"/>-->
                                         </div>
                                         <div class="stat-head">
                                             <button id="button_dislikes" role="button" style="border-radius:10px"

@@ -25,31 +25,36 @@ class Instagram(models.Model):
     def get_like_data(self,val):
         docs = self.env['instagram'].browse(val)
         docs.write({'likes': docs.likes + 1})
-        self.env['bus.bus']._sendone(
-            (self.env.cr.dbname, 'new', 'global'),
-            self.env.uid,
+        self.env["bus.bus"]._sendone(
+            "blog_like_channel",
+            "notification",
             {
-                'type': 'alert',
-                'title': 'Alert',
-                'message': 'Hello from the backend!'
-            }
+                "type": "like_update",
+                "post_id": val,
+                "like_count": self.likes,
+            },
         )
-        return docs.likes
+        print("jkjkjkjkjkj")
+        return True
 
     @api.model
     def get_dislike_data(self,val):
         docs = self.env['instagram'].browse(val)
         docs.write({'dislikes': docs.dislikes + 1})
-        self.env['bus.bus']._sendone(
-            (self.env.cr.dbname, 'new', 'global'),
-            self.env.uid,
-            {
-                'type': 'alert',
-                'title': 'Alert',
-                'message': 'Hello from the backend!'
-            }
-        )
-        return docs.dislikes
+        # self.env['bus.bus']._sendone(
+        #     (self.env.cr.dbname, 'new', 'global'),
+        #     self.env.uid,
+        #     {
+        #         'type': 'alert',
+        #         'title': 'Alert',
+        #         'message': 'Hello from the backend!'
+        #     }
+        # )
+        return {
+            'type': 'ir.actions.act_url',
+            'url': '/instagram/live_data',
+            'target': 'self',
+        }
 
     # @api.model
     # def action_notify(self):

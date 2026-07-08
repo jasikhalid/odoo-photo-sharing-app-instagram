@@ -15,34 +15,54 @@ export class Instagram extends Component {
     setup() {
         super.setup();
         this.orm = useService('orm');
-        this.busService = this.env.services.bus_service
+        // this.busService = this.env.services.bus_service
         // this.onClickLike(val)
         // this.onClickDislike(val)
         this._fetch_data();
         this.state = useState({
             value: "",
             comments: "",
-            likes: "",
+            likes: this.props.likeCount,
             dislikes: "",
+            data : [],
         });
-        const bus_service = this.env.services.bus_service;
-        const notification = this.env.services.notification;
-
-        const channel = JSON.stringify(["new", "global"]);
-        bus_service.addChannel(channel);
-
-        console.log('bus',bus_service,'noti',notification,'channel',channel)
-
-         onMounted(() => {
-             bus_service.addEventListener("connect", () => this.onClickLike(), { once: true });
-         });
+        this.busService = useService("bus_service");
+        console.log("busservice",this.busService)
+        this.busService.addChannel("blog_like_channel");
+        console.log("Channel added");
+        this.busService.addEventListener("notification", ({ detail }) => {
+            console.log("Hello world!")
+            console.log("Event details",detail)
+            for (const { payload } of detail) {
+                console.log(payload)
+                if (
+                    payload.type === "like_update" &&
+                    payload.post_id === this.props.postId
+                ) {
+                    this.state.likes = payload.like_count;
+                }
+            }
+            console.log("LIKES :",this.props.likeCount)
+        });
+      }
+        // const bus_service = this.env.services.bus_service;
+        // const notification = this.env.services.notification;
+        //
+        // const channel = JSON.stringify(["new", "global"]);
+        // bus_service.addChannel(channel);
+        //
+        // console.log('bus',bus_service,'noti',notification,'channel',channel)
+        //
+        //  onMounted(() => {
+        //      bus_service.addEventListener("connect", () => this.onClickLike(), { once: true });
+        //  });
     //     var bus = require('bus.bus').bus;
     //     bus.trigger('my_channel', {
     //     message: 'Hello, world!'
     // });
     //     console.log(bus)
         // You can add your state, hooks, or services here
-    }
+    // }
 
     async _fetch_data() {
         let result = await this.orm.call("instagram", "get_tiles_data", [], {});

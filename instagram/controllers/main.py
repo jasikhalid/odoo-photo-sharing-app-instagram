@@ -28,9 +28,11 @@ class MainController(http.Controller):
     def instagram_comment(self, **post):
         # print('uid',request.env.uid)
         caption = post.get('comments')
-        caption_comment = post.get('caption_comment')
+        # comment_id = post.get('comment_id')
+
         ig_id = post.get('ig_id')
         parent_id = post.get('parent_id')
+        caption_comment = post.get('caption_comment')
         print("ig_id", ig_id, "parent_id", parent_id, "caption", caption,"caption_comment", caption_comment)
 
         if caption == "":
@@ -48,10 +50,18 @@ class MainController(http.Controller):
             })
         return request.redirect('/odoo/action-164')
 
-    # @http.route('/odoo/action', type='json', auth='user')
-    # def instagram_action(self, **post):
-    #     data=request.env['instagram'].search_read([],['likes','dislike'])
-    #     request.env['bus.bus']._sendone(data)
+    @http.route('/instagram/live_data', type='json', auth='user')
+    def live_data(self, **kw):
+        # Simulate live data
+        live_data = {'id': 1, 'name': 'Live Data from Backend'}
+        # Send the live data to the frontend using the bus service
+        channel = "your_channel"
+        message = {
+            "data": live_data,
+            "channel": channel
+        }
+        request.env["bus.bus"]._sendone(channel, "notification", message)
+        return {'result': 'Live data sent successfully'}
 
 
 
